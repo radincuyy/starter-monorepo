@@ -11,4 +11,4 @@ Work in the new destination. Run `pnpm run setup` there to generate independent 
 
 A dashboard can add navigation, actual domain tables, and authenticated queries. A chatbot needs a user-selected provider before paid API calls; add server-only credentials to the API and enforce conversation ownership. Consult provider docs through Context7. Do not invent analytics or simulate an AI reply as a real provider response.
 
-Update the derivative README and change record with its purpose and differences. Run its checks and production build; verify the primary flow. The copier scaffolds a derivative; it does not implement its product features. Report exactly which steps are complete.
+Update the derivative README with its purpose. Run its checks and production build; verify the primary flow. The copier scaffolds a derivative; it does not implement its product features. Report exactly which steps are complete.

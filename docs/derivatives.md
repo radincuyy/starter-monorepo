@@ -6,7 +6,7 @@ The monorepo base is maintained at the repository root. Each derivative is an in
 pnpm create:variant dashboard ../my-dashboard
 ```
 
-Open the new folder, run `pnpm run setup`, then `pnpm dev`. The command copies both apps, the shared package, both Compose files, the lockfile and workspace files, changes app/package identity, and writes `docs/variant.md`. It **does not build dashboard features**.
+Open the new folder, run `pnpm run setup`, then `pnpm dev`. The command copies both apps, the shared package, both Compose files, the lockfile and workspace files, changes app/package identity, and removes the starter's own tooling (this copier, `test:setup`, the `create-variant` skill, and these derivative docs): the copy is an app, not another starter. It **does not build dashboard features**.
 
 The destination must not exist; its parent folder must exist. It must be outside the base folder. The copier includes only maintained source paths. It skips symlinks, environment secrets, databases, `node_modules`, Git history, build output (`dist`, `.output`, `.turbo`), and local editor settings. A new setup creates fresh credentials and PostgreSQL data. Local variants running together need different `POSTGRES_PORT` values (with matching `DATABASE_URL` ports) and different API/web ports (`BETTER_AUTH_URL`, `VITE_API_URL`, `WEB_URL`). Add new reusable source paths to the copier's allowlist when the base gains them.
 
@@ -21,6 +21,6 @@ Create a `chatbot` derivative and choose a model provider. Add its current SDK a
 ## Keeping the family maintainable
 
 - Preserve `baseVersion` as the version the derivative came from.
-- Record derivative-specific changes in `docs/variant.md` and rewrite its README for its audience.
+- Rewrite its README for its audience; `baseVersion` in `starter.config.json` records where it came from.
 - Test the same base auth/setup contract plus the derivative's primary workflow.
 - Review and port future base changes deliberately; generated copies do not update automatically.

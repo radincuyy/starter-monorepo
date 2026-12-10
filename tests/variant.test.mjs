@@ -5,13 +5,14 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
-import { createVariant } from "../scripts/create-variant.mjs";
+import { createVariant, starterOnly } from "../scripts/create-variant.mjs";
 
 // File symlinks need Windows Developer Mode; skip only that case without it.
 function trySymlink(t, target, path) {
@@ -85,7 +86,7 @@ test("a derivative preserves base files and provenance while excluding local sta
     );
     assert.equal(
       JSON.parse(readFileSync(resolve(target, "package.json"))).name,
-      "starter-monorepo-dashboard",
+      "dashboard",
     );
     assert.ok(existsSync(resolve(target, "pnpm-lock.yaml")));
     assert.ok(existsSync(resolve(target, "pnpm-workspace.yaml")));
@@ -155,6 +156,28 @@ test("a derivative refuses overwrites, nested destinations, and paths through a 
       /Usage/,
     );
     assert.ok(!existsSync(resolve(source, "child")));
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
+});
+
+test("a project made from this repository carries none of the starter's own tooling", () => {
+  const parent = mkdtempSync(resolve(tmpdir(), "starter-variant-"));
+  try {
+    const target = createVariant("sample-app", resolve(parent, "app"));
+    for (const path of starterOnly)
+      assert.ok(!existsSync(resolve(target, path)), path);
+    const { scripts } = JSON.parse(
+      readFileSync(resolve(target, "package.json")),
+    );
+    assert.ok(!("create:variant" in scripts) && !("test:setup" in scripts));
+    const leftover =
+      /create-variant|create:variant|test:setup|test-setup|variant\.test|derivative/i;
+    const found = readdirSync(target, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name !== "pnpm-lock.yaml")
+      .map((entry) => resolve(entry.parentPath, entry.name))
+      .filter((path) => leftover.test(readFileSync(path, "utf8")));
+    assert.deepEqual(found, []);
   } finally {
     rmSync(parent, { recursive: true, force: true });
   }

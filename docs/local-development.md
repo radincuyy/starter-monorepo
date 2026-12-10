@@ -54,7 +54,7 @@ WEB_URL=http://localhost:3001 pnpm dev
 | `pnpm db:studio`  | Browse the database with Drizzle Studio                                  |
 | `pnpm run doctor` | Verify settings, origins, connection, tables, and project tooling files  |
 
-Use these commands instead of bare `docker compose up`: the wrappers load `.env.local` and `.env` with the same precedence as the apps and apply the saved project name. The database listens only on `127.0.0.1`, using a generated high port recorded in `.env.local`. Each fresh derivative has its own project, password, port, and volume.
+Use these commands instead of bare `docker compose up`: the wrappers load `.env.local` and `.env` with the same precedence as the apps and apply the saved project name. The database listens only on `127.0.0.1`, using a generated high port recorded in `.env.local`. Each fresh copy has its own project, password, port, and volume.
 
 Preserve `.env.local` across restarts. Do not delete the volume to fix a password or migration error. If a saved port becomes occupied, update both `POSTGRES_PORT` and the port in the managed `DATABASE_URL`, then run `db:up` again. Changing the environment password does not change an existing database role's password.
 

@@ -41,4 +41,4 @@ Describe your app normally; you do not need a separate setup prompt. The shared 
 
 Project guidance applies the Context7 resolve-then-query workflow before using library APIs. If the service is unavailable, the assistant should disclose that and use official documentation. It should never upload secrets, private records, or your database to a documentation search.
 
-This makes the development workflow AI-friendly. Runtime chatbot functionality, provider selection, model access, and billing are intentionally left to a chatbot derivative.
+This makes the development workflow AI-friendly. Runtime chatbot functionality, provider selection, model access, and billing are intentionally left out of the base.
