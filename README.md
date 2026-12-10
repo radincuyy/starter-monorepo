@@ -8,6 +8,26 @@ A monorepo starter with an **Express 5 API** and a **TanStack Start web app**, s
 
 It includes working accounts, a blank protected app page, a Notes feature that shows the full path from Express route to React hook, an admin page guarded by roles, project skills, and Context7 configuration.
 
+## Create a new project from this starter
+
+Each app you build is an independent copy of this starter. From this folder, with dependencies installed (`pnpm install`), run:
+
+```sh
+pnpm create:variant my-app ../my-app
+cd ../my-app
+git init
+pnpm run setup
+pnpm dev
+```
+
+- `my-app` is the slug: lowercase letters, digits, and hyphens. It becomes the app's id, display name ("My App"), package name, and session cookie prefix.
+- The destination must not exist yet and must be outside this folder; its parent folder must exist.
+- The copy leaves out secrets (`.env.local`), `node_modules`, Git history, build output, and the starter's own tooling (this command, its tests, and the `create-variant` skill). `pnpm run setup` gives it fresh credentials and its own database.
+- Next, describe your first feature to your AI editor ([Build with a prompt](#build-with-a-prompt)). `baseVersion` in `starter.config.json` records which starter version the copy came from; later starter changes are not applied to it automatically.
+- Running two projects at once: their databases never clash, but both default to ports 3000 and 4000. Change `BETTER_AUTH_URL`, `VITE_API_URL`, and `WEB_URL` in one project's `.env.local`.
+
+Dashboard and chatbot recipes: [derivatives](docs/derivatives.md).
+
 ## Start here
 
 Install **Node.js 22.12 or newer** and **Docker Desktop**, then start Docker Desktop. Run `corepack enable` once if you don't have pnpm. Open this project folder in your AI editor and prompt:
@@ -111,7 +131,6 @@ Tests require Docker even if your app uses a hosted database: they launch a uniq
 - Tables: `apps/api/src/db/schema/` (export from `index.ts`).
 - Roles: `packages/shared/src/permissions.ts`.
 - UI tokens: `apps/web/src/styles/globals.css`. Add primitives from `apps/web`: `npx shadcn@4.21.0 add dialog`.
-- Derivative: `pnpm create:variant dashboard ../my-dashboard` ([derivatives](docs/derivatives.md)).
 
 ## Hosting
 

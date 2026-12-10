@@ -69,7 +69,7 @@ const starterOnlyText = [
   ],
   [
     "README.md",
-    "- Derivative: `pnpm create:variant dashboard ../my-dashboard` ([derivatives](docs/derivatives.md)).\n",
+    /## Create a new project from this starter\n[\s\S]*?\n(?=## )/,
     "",
   ],
   [
