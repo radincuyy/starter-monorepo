@@ -39,7 +39,7 @@
     "@playwright/test": "1.63.0",
     "@types/node": "catalog:",
     "@types/pg": "catalog:",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.12.0",
     "pg": "catalog:",
