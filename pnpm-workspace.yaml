@@ -12,7 +12,7 @@ catalog:
   pg: 8.23.1
   pino: 10.4.0
   pino-pretty: 13.2.0
-  typescript: 5.9.3
+  typescript: 6.0.3
   zod: 4.6.7
 
 # Dependency install scripts are blocked unless reviewed here.
